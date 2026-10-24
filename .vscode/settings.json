@@ -1,0 +1,13 @@
+{
+  "markdown.marp.themes": ["./themes/custom.css"],
+  "markdown.marp.html": "default",
+  "markdown.marp.exportType": "html",
+  "cSpell.words": [
+    "Carville",
+    "Freepik",
+    "Futurama",
+    "macrovector",
+    "marp",
+    "MVVM"
+  ]
+}

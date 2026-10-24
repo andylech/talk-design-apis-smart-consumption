@@ -1,0 +1,59 @@
+{
+  "profileId": "philip-j-fry",
+  "character": {
+    "name": {
+      "first": "Philip",
+      "middle": "Jay",
+      "last": "Fry"
+    },
+    "images": {
+      "head-shot": "",
+      "main": "https://upload.wikimedia.org/wikipedia/en/2/28/Philip_Fry.png"
+    },
+    "gender": "Male",
+    "species": "Human",
+    "homePlanet": "Earth",
+    "occupation": "Intergalactic Delivery Boy",
+    "sayings": [
+      "Shut up and take my money!",
+      "I'm walking on sunshine, woah oh oooh",
+      "I'll be whatever I wanna do."
+    ],
+    "id": 1,
+    "age": "25"
+  },
+  "cast": {
+    "name": "Billy West",
+    "born": "04/16/1954",
+    "died": "",
+    "bio": {
+      "text": "",
+      "url": "https://www.imdb.com/name/nm0921942/"
+    },
+    "id": 1
+  },
+  "episodes": [
+    {
+      "number": "1 - 1",
+      "title": "Space Pilot 3000",
+      "writers": "D.X. Cohen, M. Groening",
+      "originalAirDate": "March 28, 1999",
+      "desc": "A pizza delivery boy named Philip J. Fry accidentally stumbles into a cryogenic tube on December 31, 1999 and awakens on New Year's Eve in the year 2999, where he meets Leela, Bender, and Professor Farnsworth.",
+      "id": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": 6,
+      "question": "How did Fry meet Bender in the first episode?",
+      "possibleAnswers": [
+        "Bar",
+        "Suicide Booth",
+        "Street",
+        "Shop",
+        "Looking for jobs"
+      ],
+      "correctAnswer": "Suicide Booth"
+    }
+  ]
+}

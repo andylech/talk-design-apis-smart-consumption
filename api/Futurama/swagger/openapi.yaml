@@ -1,0 +1,488 @@
+openapi: 3.0.3
+info:
+  title: Futurama API
+  version: 1.0.0
+  description: |
+    Interactive documentation for the Futurama resources hosted by
+    [Sample APIs](https://sampleapis.com/api-list/futurama).
+
+    No API key is required. Sample APIs periodically resets its data.
+  license:
+    name: Sample APIs terms and source-data disclaimers
+    url: https://github.com/jermbo/SampleAPIs
+externalDocs:
+  description: Futurama API reference
+  url: https://sampleapis.com/api-list/futurama
+servers:
+  - url: https://api.sampleapis.com/futurama
+    description: Sample APIs production server
+security: []
+tags:
+  - name: Show information
+    description: General details about the Futurama television series.
+  - name: Characters
+    description: Profiles and quotes for Futurama characters.
+  - name: Cast
+    description: Biographical details about the voice cast.
+  - name: Episodes
+    description: Episode titles, credits, dates, and summaries.
+  - name: Questions
+    description: Multiple-choice Futurama trivia.
+  - name: Inventory
+    description: Fictional products from the Futurama universe.
+paths:
+  /info:
+    get:
+      tags: [Show information]
+      summary: Get show information
+      description: Returns the synopsis, years aired, and creators as a one-record array.
+      operationId: listShowInformation
+      responses:
+        "200":
+          description: Show information
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShowInfo"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /info/{id}:
+    get:
+      tags: [Show information]
+      summary: Get show information by ID
+      operationId: getShowInformation
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Show information record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShowInfo"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /characters:
+    get:
+      tags: [Characters]
+      summary: List characters
+      description: Returns profiles for major, recurring, and supporting characters.
+      operationId: listCharacters
+      parameters:
+        - name: name.first
+          in: query
+          description: Filter by first name.
+          schema:
+            type: string
+          example: Bender
+        - name: species
+          in: query
+          description: Filter by species.
+          schema:
+            type: string
+        - name: homePlanet
+          in: query
+          description: Filter by home planet.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Character profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Character"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /characters/{id}:
+    get:
+      tags: [Characters]
+      summary: Get a character by ID
+      operationId: getCharacter
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Character profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Character"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /cast:
+    get:
+      tags: [Cast]
+      summary: List cast members
+      description: Returns biographical details about the show's voice cast.
+      operationId: listCast
+      parameters:
+        - name: name
+          in: query
+          description: Filter by performer name.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cast members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CastMember"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /cast/{id}:
+    get:
+      tags: [Cast]
+      summary: Get a cast member by ID
+      operationId: getCastMember
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Cast member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CastMember"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /episodes:
+    get:
+      tags: [Episodes]
+      summary: List episodes
+      description: Returns episode numbers, titles, credits, air dates, and plot summaries.
+      operationId: listEpisodes
+      parameters:
+        - name: title
+          in: query
+          description: Filter by exact episode title.
+          schema:
+            type: string
+        - name: writers
+          in: query
+          description: Filter by the writers field.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Episodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Episode"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /episodes/{id}:
+    get:
+      tags: [Episodes]
+      summary: Get an episode by ID
+      operationId: getEpisode
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Episode
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Episode"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /questions:
+    get:
+      tags: [Questions]
+      summary: List trivia questions
+      description: Returns multiple-choice questions, candidate answers, and correct answers.
+      operationId: listQuestions
+      responses:
+        "200":
+          description: Trivia questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TriviaQuestion"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /questions/{id}:
+    get:
+      tags: [Questions]
+      summary: Get a trivia question by ID
+      operationId: getQuestion
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Trivia question
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriviaQuestion"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /inventory:
+    get:
+      tags: [Inventory]
+      summary: List inventory
+      description: Returns fictional products from the Futurama universe.
+      operationId: listInventory
+      parameters:
+        - name: title
+          in: query
+          description: Filter by exact product title.
+          schema:
+            type: string
+        - name: category
+          in: query
+          description: Filter by product category.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Inventory products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InventoryItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /inventory/{id}:
+    get:
+      tags: [Inventory]
+      summary: Get an inventory item by ID
+      operationId: getInventoryItem
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Inventory item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Numeric record identifier.
+      schema:
+        type: integer
+        minimum: 1
+      example: 1
+  responses:
+    BadRequest:
+      description: The request or filter value is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: No record exists for the supplied ID.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    ShowInfo:
+      type: object
+      required: [synopsis, yearsAired, creators, id]
+      properties:
+        synopsis:
+          type: string
+          description: Plot summary of the series.
+        yearsAired:
+          type: string
+          description: Original broadcast year range.
+          example: 1999–2013
+        creators:
+          type: array
+          items:
+            $ref: "#/components/schemas/Creator"
+        id:
+          type: integer
+          example: 1
+    Creator:
+      type: object
+      required: [name, url]
+      properties:
+        name:
+          type: string
+          example: David X. Cohen
+        url:
+          type: string
+          format: uri
+          example: http://www.imdb.com/name/nm0169326
+    Character:
+      type: object
+      required: [name, images, gender, species, homePlanet, occupation, sayings, id]
+      properties:
+        name:
+          $ref: "#/components/schemas/CharacterName"
+        images:
+          $ref: "#/components/schemas/CharacterImages"
+        gender:
+          type: string
+          example: Male
+        species:
+          type: string
+          example: Human
+        homePlanet:
+          type: string
+          example: Earth
+        occupation:
+          type: string
+          example: Intergalactic Delivery Boy
+        sayings:
+          type: array
+          items:
+            type: string
+          example:
+            - Shut up and take my money!
+        age:
+          description: Character age when supplied.
+          oneOf:
+            - type: string
+            - type: number
+        id:
+          type: integer
+          example: 1
+    CharacterName:
+      type: object
+      properties:
+        first:
+          type: string
+          example: Philip
+        middle:
+          type: string
+          example: Jay
+        last:
+          type: string
+          example: Fry
+    CharacterImages:
+      type: object
+      properties:
+        head-shot:
+          type: string
+          description: Head-shot URL; may be empty.
+        main:
+          type: string
+          description: Main character image URL; may be empty.
+          example: https://upload.wikimedia.org/wikipedia/en/2/28/Philip_Fry.png
+    CastMember:
+      type: object
+      required: [name, born, died, bio, id]
+      properties:
+        name:
+          type: string
+          example: Billy West
+        born:
+          type: string
+          description: Birth date as provided by the source.
+          example: 04/16/1954
+        died:
+          type: string
+          description: Death date, or an empty string when not applicable.
+        bio:
+          $ref: "#/components/schemas/Biography"
+        id:
+          type: integer
+          example: 1
+    Biography:
+      type: object
+      properties:
+        text:
+          type: string
+          description: Biography text; may be empty.
+        url:
+          type: string
+          description: External biography URL.
+          example: https://www.imdb.com/name/nm0921942/
+    Episode:
+      type: object
+      required: [number, title, writers, originalAirDate, desc, id]
+      properties:
+        number:
+          type: string
+          description: Season and episode numbering.
+          example: 1 - 1
+        title:
+          type: string
+          example: Space Pilot 3000
+        writers:
+          type: string
+          example: D.X. Cohen, M. Groening
+        originalAirDate:
+          type: string
+          description: Original air date as provided by the source.
+          example: March 28, 1999
+        desc:
+          type: string
+          description: Episode plot summary.
+        id:
+          type: integer
+          example: 1
+    TriviaQuestion:
+      type: object
+      required: [id, question, possibleAnswers, correctAnswer]
+      properties:
+        id:
+          type: integer
+          example: 1
+        question:
+          type: string
+          example: What is Fry's first name?
+        possibleAnswers:
+          type: array
+          items:
+            type: string
+          example: [Fred, Philip, Will, John]
+        correctAnswer:
+          type: string
+          example: Philip
+    InventoryItem:
+      type: object
+      required: [title, category, description, slogan, price, stock, id]
+      properties:
+        title:
+          type: string
+          example: Def-Con Owl Traps
+        category:
+          type: string
+          example: Pest Control
+        description:
+          type: string
+          description: Product description.
+        slogan:
+          type: string
+          description: Advertising slogan; may be empty.
+          example: Kills owls dead
+        price:
+          type: number
+          format: double
+          example: 309.29
+        stock:
+          type: integer
+          example: 5
+        id:
+          type: integer
+          example: 1
+    Error:
+      type: object
+      additionalProperties: true
+      description: Error response returned by Sample APIs.
